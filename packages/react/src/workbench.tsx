@@ -10,6 +10,7 @@ import {
   useLayoutEffect,
   useMemo,
   useRef,
+  type ReactElement,
 } from "react";
 
 import type { ControllerOwner } from "./content-record";
@@ -147,7 +148,7 @@ export function Workbench<TRouter extends AnyRouter>({
   className,
   onKeyDown,
   ...rootProps
-}: WorkbenchProps<TRouter>) {
+}: WorkbenchProps<TRouter>): ReactElement {
   if (menus !== false && native?.onContextMenu) {
     throw new Error("Set menus={false} when supplying native.onContextMenu");
   }

@@ -24,7 +24,7 @@ export default defineConfig({
     platform: "neutral",
     target: "esnext",
     clean: true,
-    dts: { sourcemap: true },
+    dts: true,
     sourcemap: true,
     shims: false,
     css: {

@@ -100,7 +100,7 @@ export function applySplitRatio(
   destination: TabSetNode,
   added: TabSetNode,
   ratio: number,
-) {
+): void {
   const parent = added.getParent();
   if (!(parent instanceof RowNode) || destination.getParent() !== parent)
     throw new Error("Native split did not produce adjacent Tabsets");
