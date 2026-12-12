@@ -33,7 +33,7 @@ export function closedGroup(node: Node): TabGroupNode | undefined {
 }
 
 /** Reveal the existing native tab. Callers own document/history and focus publication. */
-export function revealTab(model: Model, node: TabNode) {
+export function revealTab(model: Model, node: TabNode): TabSetNode | BorderNode | undefined {
   const container = tabContainer(node);
   if (container instanceof BorderNode && !container.isShowing())
     model.doAction(Actions.updateNodeAttributes(container.getId(), { show: true }));

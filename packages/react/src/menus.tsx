@@ -21,6 +21,7 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type ReactNode,
   type RefObject,
 } from "react";
 
@@ -63,7 +64,11 @@ export function useWorkbenchMenus<TRouter extends AnyRouter>(
   instance: WorkbenchInstance<TRouter>,
   options: false | MenuOptions<TRouter> | undefined,
   root: RefObject<HTMLDivElement | null>,
-) {
+): {
+  onContextMenu: NonNullable<ILayoutProps["onContextMenu"]>;
+  onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void;
+  popup: ReactNode;
+} {
   const internal = integrationState(instance);
   const session = useRef<MenuSession | null>(null);
   const [display, setDisplay] = useState<{
